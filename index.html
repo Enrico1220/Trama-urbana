@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143F35">
+  <title>Trama Urbana</title>
+  <link rel="stylesheet" href="./estilos.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class="cabecera">
+    <div class="marco">
+      <div class="marca"><span class="marca-icono" aria-hidden="true"></span>Trama Urbana</div>
+      <nav aria-label="Modos de viaje">
+        <a href="#diario" aria-current="page">Viaje diario</a>
+        <a href="#bici">En bicicleta</a>
+        <a href="#sin-escaleras">Sin escaleras</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" tabindex="-1" class="marco">
+    <p class="demo">Datos de práctica · Puerto Claro</p>
+    <section id="diario" class="vista" aria-labelledby="titulo-diario">
+      <header class="intro">
+        <h1 id="titulo-diario" tabindex="-1">Llega a tiempo</h1>
+        <p>Mercado Norte a Parque Cívico</p>
+      </header>
+      <div class="flujo">
+        <div>
+          <section class="aviso" aria-labelledby="aviso-diario">
+            <h2 id="aviso-diario">Paradero Mercado Norte trasladado</h2>
+            <p>Línea 12 · Usa la parada frente a la biblioteca.</p>
+            <small>Boletín municipal de muestra · 06:10</small>
+          </section>
+          <h2 class="titulo-lista">Compara recorridos</h2>
+          <div class="lista">
+            <article class="ruta">
+              <div class="ruta-titulo"><h3>Línea 12 + Línea 5</h3><span class="dato">32 min</span></div>
+              <p>2 min de margen para el transbordo.</p>
+              <details><summary>Ver tramos</summary><ol><li>Sube frente a la biblioteca.</li><li>Baja en Plaza Central y toma la línea 5.</li></ol></details>
+            </article>
+            <article class="ruta">
+              <div class="ruta-titulo"><h3>Línea 8 directa</h3><span class="dato">38 min</span></div>
+              <p>Sin transbordo. Sale de calle Olmo.</p>
+              <details><summary>Ver tramos</summary><ol><li>Sube en calle Olmo, esquina Mercado.</li><li>Baja en Parque Cívico.</li></ol></details>
+            </article>
+          </div>
+          <div class="acciones">
+            <label for="guardar-ruta">Recorrido para guardar</label>
+            <div class="en-linea"><select id="guardar-ruta"><option value="12">Línea 12 + Línea 5</option><option value="8">Línea 8 directa</option></select><button id="guardar" type="button">Guardar viaje</button></div>
+            <p id="viaje-guardado"></p>
+            <button type="button" id="borrar" class="secundario" hidden>Quitar viaje guardado</button>
+            <p id="estado-guardado" class="estado" role="status"></p>
+          </div>
+        </div>
+        <aside class="asistencia" aria-labelledby="titulo-prevision">
+          <h2 id="titulo-prevision">Previsión de llegada</h2>
+          <p>Simulación con tiempos de muestra.</p>
+          <label for="criterio-diario">Prioridad del viaje</label>
+          <select id="criterio-diario"><option value="margen">Evitar una conexión ajustada</option><option value="tiempo">Menor tiempo estimado</option></select>
+          <button type="button" id="prevision">Ver previsión</button>
+          <p id="resultado-diario" class="estado" role="status"></p>
+          <button type="button" class="secundario" id="ocultar-diario" hidden>Descartar previsión</button>
+        </aside>
+      </div>
+    </section>
+    <section id="bici" class="vista" aria-labelledby="titulo-bici" hidden>
+      <header class="intro">
+        <h1 id="titulo-bici" tabindex="-1">Planifica tu viaje en bici</h1>
+        <p>Mercado Norte a Parque Cívico</p>
+      </header>
+      <div class="flujo">
+        <div>
+          <h2 class="titulo-lista primero">Compara recorridos</h2>
+          <label for="orden-bici">Ordenar por</label>
+          <select id="orden-bici"><option value="directa">Menor duración</option><option value="ribera">Mayor continuidad de ciclovía</option></select>
+          <div id="rutas-bici" class="lista">
+            <article class="ruta" id="directa">
+              <div class="ruta-titulo"><h3>Avenida Central</h3><span class="dato">18 min</span></div>
+              <p>1 cruce sin ciclovía · Iluminación parcial.</p>
+              <details><summary>Ver tramos</summary><ol><li>Av. Central hasta calle Robles, ciclovía.</li><li>Cruza Av. Norte, tramo sin ciclovía.</li><li>Sube por calle Luna, pendiente moderada e iluminación parcial.</li></ol></details>
+            </article>
+            <article class="ruta" id="ribera">
+              <div class="ruta-titulo"><h3>Ribera</h3><span class="dato">24 min</span></div>
+              <p>Ciclovía continua · Iluminado.</p>
+              <details><summary>Ver tramos</summary><ol><li>Toma la ciclovía de la ribera.</li><li>Cruza por el puente con paso ciclista.</li><li>Sigue por el Paseo del Parque, terreno llano.</li></ol></details>
+            </article>
+          </div>
+          <section class="aviso destino" aria-labelledby="llegada-bici">
+            <h2 id="llegada-bici">Opciones al llegar</h2>
+            <details><summary>Estacionamiento y combinación</summary>
+              <p>Parque Cívico: 3 de 12 espacios reportados en la muestra de las 18:10. La ocupación puede variar.</p>
+              <p>Línea 5: permite bicicletas plegadas de 10:00 a 16:00 en el horario de muestra.</p>
+            </details>
+          </section>
+        </div>
+        <aside class="asistencia" aria-labelledby="titulo-asistente">
+          <h2 id="titulo-asistente">Asistente de trayecto</h2>
+          <p>Comparación simulada mediante reglas.</p>
+          <label for="criterio-bici">Condición del viaje</label>
+          <select id="criterio-bici"><option value="noche">Regreso de noche</option><option value="carga">Bicicleta con carga</option><option value="tiempo">Menor duración</option></select>
+          <button type="button" id="sugerir-bici">Comparar con asistencia</button>
+          <p id="resultado-bici" class="estado" role="status"></p>
+          <button type="button" class="secundario" id="ocultar-bici" hidden>Descartar sugerencia</button>
+        </aside>
+      </div>
+    </section>
+    <section id="sin-escaleras" class="vista" aria-labelledby="titulo-acceso" hidden>
+      <header class="intro">
+        <h1 id="titulo-acceso" tabindex="-1">Viaja sin escaleras</h1>
+        <p>Mercado Norte a Parque Cívico</p>
+      </header>
+      <div class="flujo">
+        <div>
+          <section class="aviso" aria-labelledby="aviso-acceso">
+            <h2 id="aviso-acceso">Ascensor norte fuera de servicio</h2>
+            <p>Estación Central · Acceso por plaza Río.</p>
+            <small>Boletín de estación de muestra · 08:05</small>
+          </section>
+          <h2 class="titulo-lista">Revisa las condiciones del camino</h2>
+          <label class="casilla"><input type="checkbox" id="pendiente"> Evitar pendientes fuertes</label>
+          <p class="estado" id="estado-acceso" role="status"></p>
+          <div class="lista">
+            <article class="ruta">
+              <div class="ruta-titulo"><h3>Entrada por plaza Río</h3><span class="dato">41 min</span></div>
+              <p>Sin escaleras · Rampa suave · 210 m a pie.</p>
+              <details open><summary>Ver pasos de la entrada por plaza Río</summary>
+                <ol id="pasos-rio"><li>Llega a plaza Río por calle Olmo.</li><li>Entra por la rampa junto al quiosco.</li><li>Usa el ascensor sur hasta el andén.</li></ol>
+              </details>
+            </article>
+            <article class="ruta" id="alternativa-acceso">
+              <div class="ruta-titulo"><h3>Entrada por cuesta Luna</h3><span class="dato">36 min</span></div>
+              <p>Sin escaleras · Pendiente fuerte · 120 m a pie.</p>
+              <details><summary>Ver pasos de la entrada por cuesta Luna</summary>
+                <ol id="pasos-luna"><li>Avanza por la cuesta Luna hasta el cruce.</li><li>Entra por la rampa este.</li><li>Continúa por el pasillo hasta el andén.</li></ol>
+              </details>
+            </article>
+          </div>
+        </div>
+        <aside class="asistencia" aria-labelledby="titulo-voz">
+          <h2 id="titulo-voz">Escucha los pasos</h2>
+          <p>Lectura opcional de las instrucciones visibles.</p>
+          <label for="ruta-voz">Recorrido para escuchar</label>
+          <select id="ruta-voz"><option value="rio">Entrada por plaza Río</option><option value="luna">Entrada por cuesta Luna</option></select>
+          <div class="en-linea"><button type="button" id="leer">Leer en voz alta</button><button type="button" id="detener" class="secundario" disabled>Detener</button></div>
+          <p id="estado-voz" class="estado" role="status"></p>
+        </aside>
+      </div>
+    </section>
+    <noscript><p>Activa JavaScript para cambiar de modo y usar los controles del prototipo.</p></noscript>
+  </main>
+</body>
+</html>
